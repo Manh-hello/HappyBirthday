@@ -59,7 +59,7 @@ setInterval(() => createFallingText(), 200);
 setInterval(() => createFallingImage(), 500);
 
 // hiệu ứng tụ hạt
-function startParticleSequence(texts, delayBetween = 5000) {
+function startParticleSequence(texts, delayBetween = 7000) {
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d");
 
@@ -91,20 +91,27 @@ function startParticleSequence(texts, delayBetween = 5000) {
     particles = [];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    fontSize = fitFontSizeToCanvas(text) + 30;
+    const lines = text.split("\n");
+    const fontSize = fitFontSizeToCanvas(lines[0]);
     ctx.font = `bold ${fontSize}px Arial`;
     ctx.fillStyle = "white";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+    const totalHeight = lines.length * fontSize * 1.2;
+    const startY = canvas.height / 2 - totalHeight / 2;
+
+    lines.forEach((line, i) => {
+      ctx.fillText(line, canvas.width / 2, startY + i * fontSize * 1.2);
+    });
 
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const spacing = window.innerWidth > 768 ? 6 : 4;
+    const spacing = window.innerWidth > 768 ? 5 : 3;
     for (let y = 0; y < canvas.height; y += spacing) {
       for (let x = 0; x < canvas.width; x += spacing) {
-        let index = (y * canvas.width + x) * 4;
+        const index = (y * canvas.width + x) * 4;
         if (imageData.data[index + 3] > 128) {
           particles.push({
             x: Math.random() * canvas.width,
@@ -159,7 +166,7 @@ function startParticleSequence(texts, delayBetween = 5000) {
         setTimeout(() => {
           currentTextIndex++;
           showNextText();
-        }, 1000);
+        }, 2000);
       }
     }, delayBetween);
   }
@@ -176,6 +183,13 @@ function startParticleSequence(texts, delayBetween = 5000) {
 
 startParticleSequence([
   "HAPPY BIRTHDAY",
-  "LẠI HỒ HUYỀN TRANG",
-  "06/08/2004"
+  "LẠI HỒ\nHUYỀN TRANG",
+  "06/08/2004",
+  "Chúc em tuổi mới\nthật vui vẻ",
+  "Luôn tràn ngập tiếng cười\nvà niềm vui",
+  "Học hành tấn tới,\nsự nghiệp thăng hoa",
+  "Xinh đẹp, duyên dáng\nvà luôn tự tin",
+  "Mỗi ngày đều có\nlý do để mỉm cười",
+  "Em thật đặc biệt – hãy\nluôn là chính mình ",
+  "Happy tuổi mới nhaaaa ~ ",
 ]);

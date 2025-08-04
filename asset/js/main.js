@@ -2,6 +2,17 @@ const body = document.body;
 const imagePaths = ["./asset/img/img_1.jpg", "./asset/img/img_2.jpg"]; // nhớ tạo thư mục img và ảnh thật
 
 document.addEventListener("click", function () {
+  const docEl = document.documentElement;
+  if (docEl.requestFullscreen) {
+    docEl.requestFullscreen();
+  } else if (docEl.webkitRequestFullscreen) {
+    docEl.webkitRequestFullscreen();
+  } else if (docEl.msRequestFullscreen) {
+    docEl.msRequestFullscreen();
+  }
+}, { once: true });
+
+document.addEventListener("click", function () {
   const music = document.getElementById("bg-music");
   if (music && music.paused) {
     music.play().catch(() => {

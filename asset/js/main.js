@@ -1,12 +1,21 @@
 const body = document.body;
 const imagePaths = ["./asset/img/img_1.jpg", "./asset/img/img_2.jpg"]; // nhớ tạo thư mục img và ảnh thật
 
+document.addEventListener("click", function () {
+  const music = document.getElementById("bg-music");
+  if (music && music.paused) {
+    music.play().catch(() => {
+      console.log("Tự động phát bị chặn.");
+    });
+  }
+}, { once: true });
+
 function createFallingText() {
   const el = document.createElement("div");
   el.className = "falling-text";
   el.textContent = "CHÚC MỪNG SINH NHẬT";
 
-  let left = Math.random() * 90 + 5;
+  let left = Math.random() * 100;
   let baseSize = window.innerWidth > 768 ? 14 : 10;
   el.style.left = left + "vw";
   el.style.fontSize = baseSize + Math.random() * 4 + "px";
@@ -33,7 +42,7 @@ function createFallingImage() {
   const img = document.createElement("img");
   img.className = "falling-img";
   img.src = imagePaths[Math.floor(Math.random() * imagePaths.length)];
-  img.style.left = Math.random() * 90 + 5 + "vw";
+  img.style.left = Math.random() * 100 + "vw";
   img.style.width = 40 + Math.random() * 30 + "px";
   img.style.top = "0";
   body.appendChild(img);

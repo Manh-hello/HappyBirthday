@@ -53,26 +53,3 @@ canvas {
     opacity: 0.7;
   }
 }
-
-/* Cảnh báo khi xoay dọc */
-#rotate-warning {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000000cc;
-  color: white;
-  font-size: 2rem;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  z-index: 99999;
-}
-
-@media screen and (orientation: portrait) {
-  #rotate-warning {
-    display: flex;
-  }
-}
